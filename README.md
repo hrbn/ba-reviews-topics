@@ -6,7 +6,7 @@ This project uses sentiment analysis and topic modeling to understand how passen
 
 ## Methodology
 
-The notebooks clean the review data, extract text features, and assign each review a sentiment score. BERTopic groups reviews by theme, and GPT-4o mini generates a short label for each topic.
+The notebooks clean the review data, extract text features, and assign each review a sentiment score. BERTopic groups reviews by theme, and gpt-6-luna generates a short label for each topic.
 
 ## Installation
 
