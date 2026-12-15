@@ -12,8 +12,8 @@ plotly
 requests
 scattertext
 seaborn
-sklearn
+scikit-learn
 spacy<3.0.0
 tiktoken
-umap
+umap-learn
 wordcloud
