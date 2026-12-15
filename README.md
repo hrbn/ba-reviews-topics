@@ -1,43 +1,42 @@
 # British Airways Customer Reviews Analysis
 
-## Project Overview
 
-This project analyzes online reviews from British Airways customers on [Skytrax](https://www.airlinequality.com) using Natural Language Processing (NLP) and topic modeling. The goal is to discover recurring themes and sentiments to inform decision-making in customer service and product development.
+This project uses sentiment analysis and topic modeling to understand how passengers feel about British Airways from reviews posted on [Skytrax](https://www.airlinequality.com/airline-reviews/british-airways/).
+
+
+## Methodology
+
+The notebooks clean the review data, extract text features, and assign each review a sentiment score. BERTopic groups reviews by theme, and GPT-4o mini generates a short label for each topic.
 
 ## Installation
-
-To set up the project, clone the repository and install the required packages:
 
 ```bash
 git clone https://github.com/hrbn/british-airways-reviews.git
 cd british-airways-reviews
-python3 -m venv env
-source env/bin/activate
-pip install -r requirements.txt
+uv sync
 ```
 
-## Usage
 
-### Scraping Customer Review Data
 
-The dataset is scraped from [Skytrax](https://www.airlinequality.com/airline-reviews/british-airways/). To run the scraper:
+### Usage
+
+Run these sequentially:
+
+1. `british_airways_1_clean.ipynb`: cleaning and preprocessing
+2. `british_airways_2_nlp.ipynb`: sentiment analysis and feature extraction
+3. `british_airways_3_topic_model.ipynb`: topic model with BERTopic
+
+
+### Collect new reviews
+
+To refresh the dataset, run the Skytrax scraper from the repository root.
 
 ```bash
 python scraper/scrape_reviews.py
 ```
 
-To pseudonymize customer names in the dataset:
+Then pseudonymize reviewer names before running the notebooks.
 
 ```bash
 python scraper/pseudonymize.py
 ```
-
-### Data Analysis Notebooks
-
-Run the following Jupyter notebooks sequentially to perform the analysis:
-
-1. `british_airways_1_clean.ipynb`: Data cleaning and preprocessing
-2. `british_airways_2_nlp.ipynb`: NLP text analysis and feature extraction
-3. `british_airways_3_topic_model.ipynb`: Topic modeling using BERTopic
-
-
